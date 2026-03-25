@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="custom_ims_assessment_view_form" model="ir.ui.view">
+        <field name="name">custom.ims.assessment.form</field>
+        <field name="model">custom.ims.assessment</field>
+        <field name="arch" type="xml">
+            <form string="IMS Self Assessment Checklist">
+                <header>
+                    <button name="action_complete" string="Mark Completed" type="object" class="btn-success" invisible="state != 'draft'"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state == 'draft'"/>
+                    <button name="action_print_report" string="🖨 Print" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check">
+                            <div class="o_stat_info">
+                                <field name="total_yes" class="o_stat_value"/>
+                                <span class="o_stat_text">Yes</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-times">
+                            <div class="o_stat_info">
+                                <field name="total_no" class="o_stat_value"/>
+                                <span class="o_stat_text">No</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-percent">
+                            <div class="o_stat_info">
+                                <field name="compliance_pct" class="o_stat_value" widget="float" digits="[4,1]"/>
+                                <span class="o_stat_text">Compliance %</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="assessment_date"/>
+                            <field name="assessed_by"/>
+                        </group>
+                    </group>
+                    <field name="assessment_line_ids">
+                        <list editable="bottom">
+                            <field name="clause_number"/>
+                            <field name="ims_requirement"/>
+                            <field name="score" widget="badge"
+                                   decoration-success="score == 'yes'"
+                                   decoration-danger="score == 'no'"/>
+                            <field name="objective_evidence"/>
+                        </list>
+                    </field>
+                    <group string="Notes"><field name="notes" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_ims_assessment_view_list" model="ir.ui.view">
+        <field name="name">custom.ims.assessment.list</field>
+        <field name="model">custom.ims.assessment</field>
+        <field name="arch" type="xml">
+            <list string="IMS Self Assessments">
+                <field name="name"/>
+                <field name="assessment_date"/>
+                <field name="assessed_by"/>
+                <field name="total_yes"/>
+                <field name="total_no"/>
+                <field name="compliance_pct"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'completed'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_ims_assessment_view_search" model="ir.ui.view">
+        <field name="name">custom.ims.assessment.search</field>
+        <field name="model">custom.ims.assessment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="assessed_by"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="completed" string="Completed" domain="[('state','=','completed')]"/>
+                <separator/>
+                <filter name="this_month" string="This Month" domain="[('assessment_date','&gt;=',(context_today() + relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_year" string="This Year" domain="[('assessment_date','&gt;=',datetime.datetime(context_today().year,1,1).strftime('%Y-%m-%d'))]"/>
+                <filter name="my_records" string="My Records" domain="[('create_uid','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by':'assessment_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_ims_assessment_action" model="ir.actions.act_window">
+        <field name="name">IMS Self Assessment</field>
+        <field name="res_model">custom.ims.assessment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_ims_assessment_view_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first IMS self-assessment checklist</p></field>
+    </record>
+</odoo>

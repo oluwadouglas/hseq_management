@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+from . import (
+    hseq_ptw,
+    hseq_moc,
+    hseq_training,
+    hseq_vehicle_check,
+    hseq_drill,
+    hseq_nc,
+    hseq_inspection,
+    hseq_ims,
+    hseq_audit,
+    hseq_ppe,
+    hseq_fabi,
+    hseq_facr,
+    hseq_dtr,
+    hseq_emergency,
+    hseq_cleaning_rota,
+    # New custom.* models
+    custom_vehicle_requisition,
+    custom_firstaid_box_inspection,
+    custom_firstaid_case_register,
+    custom_emergency,
+    custom_ims_assessment,
+    custom_internal_audit,
+    custom_cleaning_rota,
+    custom_document_transfer,
+)

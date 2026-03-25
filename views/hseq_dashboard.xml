@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard client action -->
+    <record id="hseq_dashboard_action" model="ir.actions.client">
+        <field name="name">HSEQ Dashboard</field>
+        <field name="tag">hseq_management.Dashboard</field>
+    </record>
+</odoo>

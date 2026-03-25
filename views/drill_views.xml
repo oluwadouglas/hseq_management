@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_drill_view_form" model="ir.ui.view">
+        <field name="name">hseq.drill.form</field>
+        <field name="model">hseq.drill</field>
+        <field name="arch" type="xml">
+            <form string="Emergency Drill">
+                <header>
+                    <button name="action_in_progress" string="Start Drill" type="object" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_complete" string="Complete" type="object" class="btn-primary" invisible="state != 'in_progress'" groups="hseq_management.group_hseq_officer"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('planned','in_progress')"/>
+                    <button name="action_reset" string="Reset to Planned" type="object" invisible="state not in ('cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="drill_type"/>
+                            <field name="date"/>
+                            <field name="duration_minutes"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="coordinator_id"/>
+                            <field name="responsible_id"/>
+                            <field name="overall_rating"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Objectives &amp; Observations">
+                            <group string="Objectives"><field name="objectives" nolabel="1"/></group>
+                            <group string="Observations"><field name="observations" nolabel="1"/></group>
+                            <group string="Lessons Learned"><field name="lessons_learned" nolabel="1"/></group>
+                        </page>
+                        <page string="Participants">
+                            <field name="participant_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="employee_id"/>
+                                    <field name="department_id"/>
+                                    <field name="role"/>
+                                    <field name="participated"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_drill_view_list" model="ir.ui.view">
+        <field name="name">hseq.drill.list</field>
+        <field name="model">hseq.drill</field>
+        <field name="arch" type="xml">
+            <list string="Emergency Drills">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="drill_type"/>
+                <field name="date"/>
+                <field name="location"/>
+                <field name="coordinator_id"/>
+                <field name="overall_rating"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'planned'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'completed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_drill_action" model="ir.actions.act_window">
+        <field name="name">Emergency Drills</field>
+        <field name="res_model">hseq.drill</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Plan your first emergency drill</p>
+        </field>
+    </record>
+</odoo>

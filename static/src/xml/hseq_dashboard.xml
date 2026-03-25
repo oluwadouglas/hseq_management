@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="hseq_management.Dashboard">
+        <div class="hseq_dashboard o_action" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); min-height: 100vh; padding: 32px;">
+
+            <!-- Header -->
+            <div class="d-flex align-items-center mb-4">
+                <h1 style="color:#fff; font-size:2rem; font-weight:700; margin:0;">
+                    &#128737;&#65039; HSEQ Dashboard
+                </h1>
+                <span class="ms-3" style="color:#aad4f5; font-size:1rem;">Health, Safety, Environment &amp; Quality</span>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="d-flex justify-content-center align-items-center" style="height:400px;">
+                    <div class="spinner-border text-light" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="row g-4">
+
+                    <!-- Open PTW -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.ptw', [['state','in',['draft','submitted','approved','active']]])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#128196;</span>
+                                <span class="ms-2" style="color:#aad4f5; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Permits to Work</span>
+                            </div>
+                            <div style="color:#fff; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.open_ptw"/>
+                            </div>
+                            <div style="color:#aad4f5; font-size:0.85rem; margin-top:8px;">Open permits</div>
+                        </div>
+                    </div>
+
+                    <!-- Overdue NC -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(220,53,69,0.2); border:1px solid rgba(220,53,69,0.4); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.nc', [['is_overdue','=',true]])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#9888;&#65039;</span>
+                                <span class="ms-2" style="color:#f8d7da; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Overdue NC / CAR</span>
+                            </div>
+                            <div style="color:#ff6b6b; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.overdue_nc"/>
+                            </div>
+                            <div style="color:#f8d7da; font-size:0.85rem; margin-top:8px;">Overdue corrective actions</div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Drills last 3 months -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(255,193,7,0.15); border:1px solid rgba(255,193,7,0.35); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.drill', [])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#128680;</span>
+                                <span class="ms-2" style="color:#fff3cd; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Emergency Drills</span>
+                            </div>
+                            <div style="color:#ffc107; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.drills_last_3m"/>
+                            </div>
+                            <div style="color:#fff3cd; font-size:0.85rem; margin-top:8px;">Drills in last 3 months</div>
+                        </div>
+                    </div>
+
+                    <!-- First Aid Cases this month -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.facr', [])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#129657;</span>
+                                <span class="ms-2" style="color:#aad4f5; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">First Aid Cases</span>
+                            </div>
+                            <div style="color:#fff; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.facr_this_month"/>
+                            </div>
+                            <div style="color:#aad4f5; font-size:0.85rem; margin-top:8px;">Cases this month</div>
+                        </div>
+                    </div>
+
+                    <!-- MOC Pending Approval -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(13,202,240,0.12); border:1px solid rgba(13,202,240,0.3); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.moc', [['state','=','in_review']])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#128203;</span>
+                                <span class="ms-2" style="color:#cff4fc; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">MOC Pending</span>
+                            </div>
+                            <div style="color:#0dcaf0; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.moc_pending"/>
+                            </div>
+                            <div style="color:#cff4fc; font-size:0.85rem; margin-top:8px;">Awaiting approval</div>
+                        </div>
+                    </div>
+
+                    <!-- Days since last Inspection -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.inspection', [['state','=','closed']])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#128270;</span>
+                                <span class="ms-2" style="color:#aad4f5; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Last Inspection</span>
+                            </div>
+                            <div style="color:#fff; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-if="state.days_since_inspection !== null">
+                                    <t t-esc="state.days_since_inspection"/>
+                                </t>
+                                <t t-else="">—</t>
+                            </div>
+                            <div style="color:#aad4f5; font-size:0.85rem; margin-top:8px;">Days since last inspection</div>
+                        </div>
+                    </div>
+
+                    <!-- PPE Issued this month -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(25,135,84,0.2); border:1px solid rgba(25,135,84,0.4); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.ppe', [])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#129361;</span>
+                                <span class="ms-2" style="color:#d1e7dd; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">PPE Issued</span>
+                            </div>
+                            <div style="color:#198754; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-esc="state.ppe_issued_this_month"/>
+                            </div>
+                            <div style="color:#d1e7dd; font-size:0.85rem; margin-top:8px;">Items issued this month</div>
+                        </div>
+                    </div>
+
+                    <!-- IMS Compliance % -->
+                    <div class="col-xl-3 col-md-6">
+                        <div style="background:rgba(111,66,193,0.2); border:1px solid rgba(111,66,193,0.4); border-radius:16px; padding:24px; cursor:pointer;"
+                             t-on-click="() => this.openModel('hseq.ims', [])">
+                            <div class="d-flex align-items-center mb-3">
+                                <span style="font-size:2rem;">&#127919;</span>
+                                <span class="ms-2" style="color:#e2d9f3; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">IMS Compliance</span>
+                            </div>
+                            <div style="color:#a78bfa; font-size:3rem; font-weight:800; line-height:1;">
+                                <t t-if="state.ims_compliance !== null">
+                                    <t t-esc="Math.round(state.ims_compliance)"/>%
+                                </t>
+                                <t t-else="">—</t>
+                            </div>
+                            <div style="color:#e2d9f3; font-size:0.85rem; margin-top:8px;">Latest assessment score</div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

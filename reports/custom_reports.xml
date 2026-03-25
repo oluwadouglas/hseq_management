@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         FORM A — VEHICLE REQUISITION REPORT
+         Doc No: MESL/PRT/FOM/43
+         ============================================================ -->
+    <record id="report_vehicle_requisition_view" model="ir.ui.view">
+        <field name="name">report.vehicle.requisition</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_vehicle_requisition">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">VEHICLE REQUISITION FORM</h2>
+                                    <div style="font-size:10px; color:#555;">Doc No: MESL/PRT/FOM/43</div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <tr><td width="30%"><b>Reference No.</b></td><td><t t-esc="doc.name"/></td>
+                                        <td width="30%"><b>Date &amp; Time Required</b></td><td><t t-field="doc.date_required"/></td>
+                                    </tr>
+                                    <tr><td><b>Requested By</b></td><td><t t-field="doc.requested_by"/></td>
+                                        <td><b>Department</b></td><td><t t-field="doc.department_id"/></td>
+                                    </tr>
+                                    <tr><td><b>Number Plate</b></td><td><t t-esc="doc.number_plate or ''"/></td>
+                                        <td><b>Expected KM</b></td><td><t t-esc="doc.expected_km or ''"/></td>
+                                    </tr>
+                                    <tr><td><b>Journey From</b></td><td><t t-esc="doc.journey_from"/></td>
+                                        <td><b>Journey To</b></td><td><t t-esc="doc.journey_to"/></td>
+                                    </tr>
+                                    <tr><td colspan="4">
+                                        <b>Vehicle Type:</b>
+                                        &#9744; Double Cabin <t t-if="doc.vehicle_type == 'double_cabin'">&#9745;</t>
+                                        &#160;&#160;&#9744; Saloon <t t-if="doc.vehicle_type == 'saloon'">&#9745;</t>
+                                        &#160;&#160;&#9744; Van <t t-if="doc.vehicle_type == 'van'">&#9745;</t>
+                                    </td></tr>
+                                    <tr><td colspan="4"><b>Purpose / Description:</b><br/><t t-esc="doc.purpose"/></td></tr>
+                                </table>
+                                <br/>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <thead><tr><th colspan="2" style="background:#f0f0f0; text-align:center;">FLEET MANAGEMENT APPROVAL</th></tr></thead>
+                                    <tr><td width="50%"><b>Fleet Approver:</b> <t t-field="doc.fleet_approver_id"/></td>
+                                        <td><b>Date:</b> <t t-field="doc.fleet_approved_date"/></td>
+                                    </tr>
+                                    <tr><td colspan="2"><b>Remarks:</b> <t t-esc="doc.fleet_remarks or ''"/></td></tr>
+                                </table>
+                                <br/>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <thead><tr><th colspan="2" style="background:#f0f0f0; text-align:center;">HEAD OF OPERATIONS / MD APPROVAL</th></tr></thead>
+                                    <tr><td width="50%"><b>Approved By:</b> <t t-field="doc.md_approver_id"/></td>
+                                        <td><b>Date:</b> <t t-field="doc.md_approved_date"/></td>
+                                    </tr>
+                                </table>
+                                <t t-if="doc.state == 'rejected'">
+                                    <div style="border:1px solid red; padding:8px; margin-top:12px; color:red;">
+                                        <b>REJECTED:</b> <t t-esc="doc.rejection_reason"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_vehicle_requisition" model="ir.actions.report">
+        <field name="name">Vehicle Requisition Form</field>
+        <field name="model">custom.vehicle.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_vehicle_requisition</field>
+        <field name="report_file">hseq_management.report_vehicle_requisition</field>
+    </record>
+
+    <!-- ============================================================
+         FORM B — FIRST AID BOX INSPECTION
+         Doc No: MESL/QEHS/FOM/18
+         ============================================================ -->
+    <record id="report_firstaid_box_inspection_view" model="ir.ui.view">
+        <field name="name">report.firstaid.box.inspection</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_firstaid_box_inspection">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">FIRST AID BOX INSPECTIONS</h2>
+                                    <div style="font-size:10px; color:#555;">Doc No: MESL/QEHS/FOM/18</div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <tr><td><b>Ref:</b> <t t-esc="doc.name"/></td>
+                                        <td><b>Date:</b> <t t-field="doc.inspection_date"/></td>
+                                        <td><b>Location:</b> <t t-esc="doc.location or ''"/></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th>No.</th><th>Item</th><th>UOM</th><th>Qty</th><th>Date</th><th>OK</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.item_line_ids" t-as="line">
+                                            <tr>
+                                                <td><t t-esc="line_index + 1"/></td>
+                                                <td><t t-esc="line.item_name"/></td>
+                                                <td><t t-esc="line.uom or ''"/></td>
+                                                <td><t t-esc="line.quantity"/></td>
+                                                <td><t t-field="line.item_date"/></td>
+                                                <td><t t-if="line.is_ok">&#9745;</t><t t-else="">&#9744;</t></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <table class="table table-borderless" style="font-size:11px; margin-top:24px;">
+                                    <tr>
+                                        <td width="50%"><b>Inspected By:</b> <t t-field="doc.inspected_by"/><br/>
+                                            <div style="border-top:1px solid #333; margin-top:24px; width:200px;">Signature</div>
+                                        </td>
+                                        <td><b>Approved By:</b> <t t-field="doc.approved_by"/><br/>
+                                            <div style="border-top:1px solid #333; margin-top:24px; width:200px;">Signature</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_firstaid_box_inspection" model="ir.actions.report">
+        <field name="name">First Aid Box Inspection</field>
+        <field name="model">custom.firstaid.box.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_firstaid_box_inspection</field>
+        <field name="report_file">hseq_management.report_firstaid_box_inspection</field>
+    </record>
+
+    <!-- ============================================================
+         FORM C — FIRST AID CASE REGISTER
+         Doc No: MESL/QEHS/FOM/18
+         ============================================================ -->
+    <record id="report_firstaid_case_register_view" model="ir.ui.view">
+        <field name="name">report.firstaid.case.register</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_firstaid_case_register">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">FIRST AID CASES REGISTER</h2>
+                                    <div>Doc No: MESL/QEHS/FOM/18</div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <tr><td><b>To: HR Manager</b></td>
+                                        <td><b>Date:</b> <t t-field="doc.report_date"/></td>
+                                        <td><b>Location:</b> <t t-esc="doc.location"/></td>
+                                    </tr>
+                                    <tr><td><b>Medic / First Aider:</b> <t t-field="doc.medic_id"/></td>
+                                        <td colspan="2"><b>Report Month:</b> <t t-esc="doc.report_month"/></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th>S/N</th><th>Employee Name</th><th>Department</th><th>Nature of Injury</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.case_line_ids" t-as="line">
+                                            <tr>
+                                                <td><t t-esc="line.sequence"/></td>
+                                                <td><t t-field="line.employee_id"/></td>
+                                                <td><t t-field="line.department_id"/></td>
+                                                <td><t t-esc="line.nature_of_injury"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <table class="table table-borderless" style="font-size:11px; margin-top:24px;">
+                                    <tr>
+                                        <td width="50%"><b>Signed By (Medic):</b> <t t-field="doc.medic_id"/><br/>
+                                            <div style="border-top:1px solid #333; margin-top:24px; width:200px;">Signature</div>
+                                        </td>
+                                        <td><b>Reviewed By:</b> <t t-field="doc.reviewed_by"/><br/>
+                                            <div style="border-top:1px solid #333; margin-top:24px; width:200px;">Signature</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_firstaid_case_register" model="ir.actions.report">
+        <field name="name">First Aid Cases Register</field>
+        <field name="model">custom.firstaid.case.register</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_firstaid_case_register</field>
+        <field name="report_file">hseq_management.report_firstaid_case_register</field>
+    </record>
+
+    <!-- ============================================================
+         FORM D — EMERGENCY EVACUATION PLAN
+         Doc No: MESL/QEHS/PRO/14
+         ============================================================ -->
+    <record id="report_emergency_plan_view" model="ir.ui.view">
+        <field name="name">report.emergency.plan</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_emergency_plan">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:10px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">EMERGENCY EVACUATION PROCEDURE</h2>
+                                    <div>Doc No: MESL/QEHS/PRO/14 | Effective: <t t-field="doc.effective_date"/></div>
+                                </div>
+                                <table class="table table-bordered" style="font-size:11px; background:#fff3cd;">
+                                    <tr><th colspan="2" style="text-align:center; font-size:14px; font-weight:bold;">WHAT TO DO IN CASE OF EMERGENCY</th></tr>
+                                </table>
+                                <h4>Evacuation Steps</h4>
+                                <div style="white-space:pre-wrap; font-size:11px; border:1px solid #ddd; padding:10px;"><t t-esc="doc.evacuation_steps"/></div>
+                                <br/>
+                                <table class="table table-bordered table-sm" style="font-size:11px; margin-top:12px;">
+                                    <thead><tr><th colspan="2" style="background:#f0f0f0; text-align:center;">EMERGENCY CONTACT NUMBERS</th></tr></thead>
+                                    <tr><td><b>Assembly Point:</b></td><td><t t-esc="doc.assembly_point"/></td></tr>
+                                    <tr><td><b>Fire Call Point:</b></td><td><t t-esc="doc.fire_call_point_loc"/></td></tr>
+                                    <tr><td><b>MD Contact:</b></td><td><t t-esc="doc.md_contact"/></td></tr>
+                                    <tr><td><b>Ambulance:</b></td><td><t t-esc="doc.ambulance_contact"/></td></tr>
+                                    <tr><td><b>Fire Service:</b></td><td><t t-esc="doc.fire_service_contact"/></td></tr>
+                                    <tr><td><b>Fire Warden:</b></td><td><t t-field="doc.fire_warden_id"/></td></tr>
+                                    <tr><td><b>Deputy Warden:</b></td><td><t t-field="doc.deputy_warden_id"/></td></tr>
+                                    <tr><td><b>HSE Manager:</b></td><td><t t-field="doc.hse_manager_id"/></td></tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_emergency_plan" model="ir.actions.report">
+        <field name="name">Emergency Evacuation Plan</field>
+        <field name="model">custom.emergency.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_emergency_plan</field>
+        <field name="report_file">hseq_management.report_emergency_plan</field>
+    </record>
+
+    <!-- ============================================================
+         FORM E — EMERGENCY CONTACT NUMBERS
+         Doc No: MESL/PRT/FOM/16
+         ============================================================ -->
+    <record id="report_emergency_contact_view" model="ir.ui.view">
+        <field name="name">report.emergency.contact</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_emergency_contact">
+                <t t-call="web.html_container">
+                    <t t-set="all_contacts" t-value="env['custom.emergency.contact'].search([])"/>
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                <h2 style="margin:0;">EMERGENCY CONTACT NUMBERS</h2>
+                                <div>Doc No: MESL/PRT/FOM/16</div>
+                            </div>
+                            <h4>Section 1: External Emergency Services</h4>
+                            <table class="table table-bordered table-sm" style="font-size:11px;">
+                                <thead><tr style="background:#f0f0f0;"><th>Service</th><th>Role</th><th>Contact Number</th></tr></thead>
+                                <tbody>
+                                    <t t-foreach="all_contacts.filtered(lambda r: r.contact_type == 'external')" t-as="c">
+                                        <tr><td><t t-esc="c.name"/></td><td><t t-esc="c.role or ''"/></td><td><t t-esc="c.contact_number"/></td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <h4>Section 2: Internal Emergency Team</h4>
+                            <table class="table table-bordered table-sm" style="font-size:11px;">
+                                <thead><tr style="background:#f0f0f0;"><th>Name</th><th>Role</th><th>Contact Number</th></tr></thead>
+                                <tbody>
+                                    <t t-foreach="all_contacts.filtered(lambda r: r.contact_type == 'internal')" t-as="c">
+                                        <tr><td><t t-esc="c.name"/></td><td><t t-esc="c.role or ''"/></td><td><t t-esc="c.contact_number"/></td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_emergency_contact" model="ir.actions.report">
+        <field name="name">Emergency Contact Numbers</field>
+        <field name="model">custom.emergency.contact</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_emergency_contact</field>
+        <field name="report_file">hseq_management.report_emergency_contact</field>
+    </record>
+
+    <!-- ============================================================
+         FORM F — IMS SELF ASSESSMENT
+         Doc No: MESL/QEHS/FOM/28
+         ============================================================ -->
+    <record id="report_ims_assessment_view" model="ir.ui.view">
+        <field name="name">report.ims.assessment</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_ims_assessment">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">IMS SELF ASSESSMENT CHECKLIST</h2>
+                                    <div>Doc No: MESL/QEHS/FOM/28 | Ref: <t t-esc="doc.name"/></div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:10px;">
+                                    <tr><td><b>Date:</b> <t t-field="doc.assessment_date"/></td>
+                                        <td><b>Assessed By:</b> <t t-field="doc.assessed_by"/></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered table-sm" style="font-size:10px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th width="10%">Clause</th>
+                                        <th width="40%">IMS Requirement</th>
+                                        <th width="8%">Score</th>
+                                        <th>Objective Evidence</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.assessment_line_ids" t-as="line">
+                                            <tr>
+                                                <td><t t-esc="line.clause_number"/></td>
+                                                <td><t t-esc="line.ims_requirement"/></td>
+                                                <td style="text-align:center; font-weight:bold;">
+                                                    <t t-esc="(line.score or '').upper()"/>
+                                                </td>
+                                                <td><t t-esc="line.objective_evidence or ''"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <div style="border:1px solid #333; padding:8px; margin-top:12px; font-size:11px;">
+                                    <b>Compliance Summary:</b>
+                                    Yes: <b><t t-esc="doc.total_yes"/></b> &#160;&#160;
+                                    No: <b><t t-esc="doc.total_no"/></b> &#160;&#160;
+                                    Total Compliance: <b><t t-esc="'%.1f' % doc.compliance_pct"/>%</b>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_ims_assessment" model="ir.actions.report">
+        <field name="name">IMS Self Assessment Checklist</field>
+        <field name="model">custom.ims.assessment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_ims_assessment</field>
+        <field name="report_file">hseq_management.report_ims_assessment</field>
+    </record>
+
+    <!-- ============================================================
+         FORM G — INTERNAL AUDIT PLAN
+         Doc No: MESL/QEHS/FOM/29
+         ============================================================ -->
+    <record id="report_internal_audit_view" model="ir.ui.view">
+        <field name="name">report.internal.audit</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_internal_audit">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">INTERNAL AUDIT PLAN</h2>
+                                    <div>Doc No: MESL/QEHS/FOM/29 | Ref: <t t-esc="doc.name"/></div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <tr><td><b>Organization:</b></td><td colspan="3"><t t-esc="doc.organization"/></td></tr>
+                                    <tr><td><b>Lead Auditor:</b></td><td><t t-field="doc.lead_auditor_id"/></td>
+                                        <td><b>Address:</b></td><td><t t-esc="doc.address or ''"/></td>
+                                    </tr>
+                                    <tr><td><b>Opening Meeting:</b></td><td><t t-field="doc.opening_meeting"/></td>
+                                        <td><b>Closing Meeting:</b></td><td><t t-field="doc.closing_meeting"/></td>
+                                    </tr>
+                                    <tr><td><b>Scope:</b></td><td colspan="3"><t t-esc="doc.scope"/></td></tr>
+                                    <tr><td><b>Audit Criteria:</b></td><td colspan="3"><t t-esc="doc.audit_criteria"/></td></tr>
+                                </table>
+                                <h4>Audit Schedule</h4>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th>Day</th><th>Date</th><th>Process / Area</th><th>Time</th><th>Auditor</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.audit_day_ids" t-as="day">
+                                            <tr>
+                                                <td><t t-esc="day.day_number"/></td>
+                                                <td><t t-field="day.audit_date"/></td>
+                                                <td><t t-esc="day.process or ''"/></td>
+                                                <td><t t-esc="day.audit_time or ''"/></td>
+                                                <td><t t-field="day.auditor_id"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <table class="table table-borderless" style="font-size:11px; margin-top:24px;">
+                                    <tr>
+                                        <td><b>Prepared By:</b> <t t-field="doc.prepared_by"/><br/>
+                                            <b>Designation:</b> <t t-esc="doc.designation or ''"/><br/>
+                                            <div style="border-top:1px solid #333; margin-top:24px; width:200px;">Signature</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_internal_audit" model="ir.actions.report">
+        <field name="name">Internal Audit Plan</field>
+        <field name="model">custom.internal.audit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_internal_audit</field>
+        <field name="report_file">hseq_management.report_internal_audit</field>
+    </record>
+
+    <!-- ============================================================
+         FORM H — CLEANING ROTA
+         ============================================================ -->
+    <record id="report_cleaning_rota_view" model="ir.ui.view">
+        <field name="name">report.cleaning.rota</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_cleaning_rota">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:4px;">
+                                    <h2 style="margin:0;">CLEANING ROTA AND INSPECTION</h2>
+                                    <div style="font-style:italic;">CLEAN YOUR SPACE, CLEAR YOUR MIND</div>
+                                </div>
+                                <table class="table table-bordered table-sm" style="font-size:11px;">
+                                    <tr><td><b>Period:</b> <t t-field="doc.period_start"/> &#8211; <t t-field="doc.period_end"/></td>
+                                        <td><b>Responsible:</b> <t t-esc="doc.responsible_role"/></td>
+                                    </tr>
+                                </table>
+                                <table class="table table-bordered table-sm" style="font-size:10px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th>Month</th><th>Week</th><th>Mon</th><th>Tue</th><th>Wed</th>
+                                        <th>Thu</th><th>Fri</th><th>Sat</th><th>Janitor</th><th>Supervisor</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.week_line_ids" t-as="wk">
+                                            <tr>
+                                                <td><t t-esc="wk.month"/></td>
+                                                <td><t t-esc="wk.week_number"/></td>
+                                                <td><t t-if="wk.mon_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-if="wk.tue_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-if="wk.wed_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-if="wk.thu_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-if="wk.fri_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-if="wk.sat_done">&#9745;</t><t t-else="">&#9744;</t></td>
+                                                <td><t t-esc="wk.janitor_signed or ''"/></td>
+                                                <td><t t-esc="wk.supervisor_signed or ''"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_cleaning_rota" model="ir.actions.report">
+        <field name="name">Cleaning Rota</field>
+        <field name="model">custom.cleaning.rota</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_cleaning_rota</field>
+        <field name="report_file">hseq_management.report_cleaning_rota</field>
+    </record>
+
+    <!-- ============================================================
+         FORM I — DOCUMENT TRANSFER REQUEST
+         Doc No: MESL/QEHS/FOM/61
+         ============================================================ -->
+    <record id="report_document_transfer_view" model="ir.ui.view">
+        <field name="name">report.document.transfer</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="hseq_management.report_document_transfer">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                        <t t-call="web.external_layout">
+                            <div class="page">
+                                <div style="text-align:center; border:2px solid #333; padding:8px; margin-bottom:12px;">
+                                    <h2 style="margin:0;">DOCUMENT TRANSFER REQUEST</h2>
+                                    <div>Doc No: MESL/QEHS/FOM/61 | Ref: <t t-esc="doc.name"/></div>
+                                </div>
+                                <p><b>Document Holder Department:</b> <t t-esc="doc.holder_department"/></p>
+                                <table class="table table-bordered table-sm" style="font-size:10px;">
+                                    <thead><tr style="background:#f0f0f0; font-weight:bold;">
+                                        <th>Transfer Date</th><th>Document Name</th><th>Staff Member</th>
+                                        <th>Staff Sign</th><th>Return Date</th><th>Return Sign</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <t t-foreach="doc.transfer_line_ids" t-as="line">
+                                            <tr>
+                                                <td><t t-field="line.transfer_date"/></td>
+                                                <td><t t-esc="line.document_name"/></td>
+                                                <td><t t-field="line.staff_id"/></td>
+                                                <td><t t-esc="line.staff_signature or ''"/></td>
+                                                <td><t t-field="line.return_date"/></td>
+                                                <td><t t-esc="line.return_signature or ''"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <div style="font-size:11px; margin-top:12px;">
+                                    Total: <b><t t-esc="doc.total_documents"/></b> |
+                                    Returned: <b><t t-esc="doc.returned_count"/></b> |
+                                    Pending: <b><t t-esc="doc.pending_returns"/></b>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </field>
+    </record>
+    <record id="action_report_document_transfer" model="ir.actions.report">
+        <field name="name">Document Transfer Request</field>
+        <field name="model">custom.document.transfer</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hseq_management.report_document_transfer</field>
+        <field name="report_file">hseq_management.report_document_transfer</field>
+    </record>
+
+</odoo>

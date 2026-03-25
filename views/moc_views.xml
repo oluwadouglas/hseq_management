@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_moc_view_form" model="ir.ui.view">
+        <field name="name">hseq.moc.form</field>
+        <field name="model">hseq.moc</field>
+        <field name="arch" type="xml">
+            <form string="Management of Change">
+                <header>
+                    <button name="action_submit_review" string="Submit for Review" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object"
+                            class="btn-primary" invisible="state != 'in_review'"
+                            groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_implement" string="Mark Implemented" type="object"
+                            invisible="state != 'approved'"/>
+                    <button name="action_close" string="Close" type="object"
+                            invisible="state != 'implemented'"/>
+                    <button name="action_reject" string="Reject" type="object"
+                            invisible="state not in ('in_review','approved')"
+                            groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object"
+                            invisible="state not in ('rejected','cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_review,approved,implemented,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="change_type"/>
+                            <field name="date"/>
+                            <field name="date_planned"/>
+                            <field name="date_actual"/>
+                            <field name="date_deadline"/>
+                        </group>
+                        <group>
+                            <field name="requestor_id"/>
+                            <field name="responsible_id"/>
+                            <field name="approved_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Change Details">
+                            <group string="Description"><field name="description" nolabel="1"/></group>
+                            <group string="Reason"><field name="reason" nolabel="1"/></group>
+                        </page>
+                        <page string="Risk &amp; Impact">
+                            <group string="Risk Assessment"><field name="risk_assessment" nolabel="1"/></group>
+                            <group string="Impact Assessment"><field name="impact_assessment" nolabel="1"/></group>
+                        </page>
+                        <page string="Action Items">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="action"/>
+                                    <field name="responsible_id"/>
+                                    <field name="date_deadline"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_moc_view_list" model="ir.ui.view">
+        <field name="name">hseq.moc.list</field>
+        <field name="model">hseq.moc</field>
+        <field name="arch" type="xml">
+            <list string="Management of Change">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="change_type"/>
+                <field name="date"/>
+                <field name="date_planned"/>
+                <field name="requestor_id"/>
+                <field name="responsible_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'in_review'"
+                       decoration-success="state in ('approved','implemented','closed')"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_moc_action" model="ir.actions.act_window">
+        <field name="name">Management of Change</field>
+        <field name="res_model">hseq.moc</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first MOC request</p>
+        </field>
+    </record>
+</odoo>

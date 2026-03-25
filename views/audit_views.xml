@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_audit_view_form" model="ir.ui.view">
+        <field name="name">hseq.audit.form</field>
+        <field name="model">hseq.audit</field>
+        <field name="arch" type="xml">
+            <form string="Internal Audit Plan">
+                <header>
+                    <button name="action_start" string="Start Audit" type="object" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_complete" string="Complete" type="object" invisible="state != 'in_progress'"/>
+                    <button name="action_close" string="Close &amp; Sign Off" type="object" class="btn-success" invisible="state != 'completed'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('closed','cancelled')"/>
+                    <button name="action_reset" string="Reset to Planned" type="object" invisible="state not in ('cancelled',)"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,completed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="audit_type"/>
+                            <field name="standard"/>
+                            <field name="date"/>
+                            <field name="date_end"/>
+                            <field name="date_deadline"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="lead_auditor_id"/>
+                            <field name="responsible_id"/>
+                            <field name="approved_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Scope &amp; Objectives">
+                            <group string="Scope"><field name="scope" nolabel="1"/></group>
+                            <group string="Objectives"><field name="objectives" nolabel="1"/></group>
+                        </page>
+                        <page string="Findings">
+                            <field name="finding_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="clause"/>
+                                    <field name="finding_type"/>
+                                    <field name="description"/>
+                                    <field name="corrective_action"/>
+                                    <field name="responsible_id"/>
+                                    <field name="date_deadline"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_audit_view_list" model="ir.ui.view">
+        <field name="name">hseq.audit.list</field>
+        <field name="model">hseq.audit</field>
+        <field name="arch" type="xml">
+            <list string="Internal Audit Plans">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="audit_type"/>
+                <field name="standard"/>
+                <field name="date"/>
+                <field name="lead_auditor_id"/>
+                <field name="responsible_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'planned'"
+                       decoration-warning="state in ('in_progress','completed')"
+                       decoration-success="state == 'closed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_audit_action" model="ir.actions.act_window">
+        <field name="name">Internal Audit Plans</field>
+        <field name="res_model">hseq.audit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first internal audit plan</p>
+        </field>
+    </record>
+</odoo>

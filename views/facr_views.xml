@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_facr_view_form" model="ir.ui.view">
+        <field name="name">hseq.facr.form</field>
+        <field name="model">hseq.facr</field>
+        <field name="arch" type="xml">
+            <form string="First Aid Case Record">
+                <header>
+                    <button name="action_open" string="Open Case" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_treated" string="Treated On-Site" type="object" invisible="state != 'open'"/>
+                    <button name="action_refer" string="Refer to Hospital" type="object" invisible="state != 'open'"/>
+                    <button name="action_close" string="Close Case" type="object" class="btn-success" invisible="state not in ('treated','referred')" groups="hseq_management.group_hseq_officer"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,treated,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="casualty_id"/>
+                            <field name="casualty_name" invisible="casualty_id"/>
+                            <field name="date"/>
+                            <field name="location"/>
+                            <field name="injury_type"/>
+                            <field name="body_part"/>
+                        </group>
+                        <group>
+                            <field name="first_aider_id"/>
+                            <field name="responsible_id"/>
+                            <field name="referred_hospital"/>
+                            <field name="lost_time"/>
+                            <field name="lost_days" invisible="not lost_time"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Incident Description"><field name="description" nolabel="1"/></group>
+                    <notebook>
+                        <page string="Treatment Log">
+                            <field name="treatment_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="date"/>
+                                    <field name="treatment"/>
+                                    <field name="administered_by_id"/>
+                                    <field name="outcome"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_facr_view_list" model="ir.ui.view">
+        <field name="name">hseq.facr.list</field>
+        <field name="model">hseq.facr</field>
+        <field name="arch" type="xml">
+            <list string="First Aid Cases">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="casualty_id"/>
+                <field name="location"/>
+                <field name="injury_type"/>
+                <field name="first_aider_id"/>
+                <field name="lost_time"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('open','treated','referred')"
+                       decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_facr_action" model="ir.actions.act_window">
+        <field name="name">First Aid Cases</field>
+        <field name="res_model">hseq.facr</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record your first first aid case</p>
+        </field>
+    </record>
+</odoo>

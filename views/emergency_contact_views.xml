@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Emergency Contacts -->
+    <record id="hseq_emergency_contact_view_form" model="ir.ui.view">
+        <field name="name">hseq.emergency.contact.form</field>
+        <field name="model">hseq.emergency.contact</field>
+        <field name="arch" type="xml">
+            <form string="Emergency Contact">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="contact_type"/>
+                            <field name="phone"/>
+                            <field name="phone2"/>
+                            <field name="email"/>
+                            <field name="available_24h"/>
+                            <field name="availability" invisible="available_24h"/>
+                        </group>
+                        <group>
+                            <field name="site"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Address"><field name="address" nolabel="1"/></group>
+                    <group string="Notes"><field name="notes" nolabel="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_emergency_contact_view_list" model="ir.ui.view">
+        <field name="name">hseq.emergency.contact.list</field>
+        <field name="model">hseq.emergency.contact</field>
+        <field name="arch" type="xml">
+            <list string="Emergency Contacts">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="contact_type"/>
+                <field name="phone"/>
+                <field name="phone2"/>
+                <field name="email"/>
+                <field name="site"/>
+                <field name="available_24h"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_emergency_contact_action" model="ir.actions.act_window">
+        <field name="name">Emergency Contacts</field>
+        <field name="res_model">hseq.emergency.contact</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first emergency contact</p>
+        </field>
+    </record>
+
+    <!-- Emergency Plan -->
+    <record id="hseq_emergency_plan_view_form" model="ir.ui.view">
+        <field name="name">hseq.emergency.plan.form</field>
+        <field name="model">hseq.emergency.plan</field>
+        <field name="arch" type="xml">
+            <form string="Emergency Plan">
+                <header>
+                    <button name="action_submit_review" string="Submit for Review" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-success" invisible="state != 'in_review'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_obsolete" string="Mark Obsolete" type="object" invisible="state != 'approved'"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state not in ('in_review',)"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_review,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="plan_type"/>
+                            <field name="revision"/>
+                            <field name="date"/>
+                            <field name="date_review"/>
+                            <field name="site"/>
+                        </group>
+                        <group>
+                            <field name="owner_id"/>
+                            <field name="responsible_id"/>
+                            <field name="approved_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Scope &amp; Objectives">
+                            <group string="Scope"><field name="scope" nolabel="1"/></group>
+                            <group string="Objectives"><field name="objectives" nolabel="1"/></group>
+                        </page>
+                        <page string="Action Steps">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="step_no"/>
+                                    <field name="action"/>
+                                    <field name="responsible_role"/>
+                                    <field name="responsible_id"/>
+                                    <field name="time_frame"/>
+                                    <field name="resources"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_emergency_plan_view_list" model="ir.ui.view">
+        <field name="name">hseq.emergency.plan.list</field>
+        <field name="model">hseq.emergency.plan</field>
+        <field name="arch" type="xml">
+            <list string="Emergency Plans">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="plan_type"/>
+                <field name="revision"/>
+                <field name="date"/>
+                <field name="date_review"/>
+                <field name="owner_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'in_review'"
+                       decoration-success="state == 'approved'"
+                       decoration-muted="state == 'obsolete'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_emergency_plan_action" model="ir.actions.act_window">
+        <field name="name">Emergency Plans</field>
+        <field name="res_model">hseq.emergency.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first emergency plan</p>
+        </field>
+    </record>
+</odoo>

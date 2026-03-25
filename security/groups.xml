@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Category: Health and Safety -->
+        <record id="module_hseq_management" model="ir.module.category">
+            <field name="name">Health and Safety</field>
+            <field name="sequence">25</field>
+        </record>
+
+        <!-- HSEQ User: Read-only access to all 16 models -->
+        <record id="group_hseq_user" model="res.groups">
+            <field name="name">HSEQ User</field>
+            <field name="category_id" ref="module_hseq_management"/>
+            <field name="comment">Can read all HSEQ records. Cannot create, edit, delete, or approve.</field>
+        </record>
+
+        <!-- HSEQ Officer: Read + Create + Edit -->
+        <record id="group_hseq_officer" model="res.groups">
+            <field name="name">HSEQ Officer</field>
+            <field name="category_id" ref="module_hseq_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_hseq_user'))]"/>
+            <field name="comment">Can read, create, and edit all HSEQ records. Cannot approve workflows or delete.</field>
+        </record>
+
+        <!-- HSEQ Manager: Read + Create + Edit + Approve -->
+        <record id="group_hseq_manager" model="res.groups">
+            <field name="name">HSEQ Manager</field>
+            <field name="category_id" ref="module_hseq_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_hseq_officer'))]"/>
+            <field name="comment">Can read, create, edit, and approve workflows. Cannot delete.</field>
+        </record>
+
+        <!-- HSEQ Admin: Full access including delete -->
+        <record id="group_hseq_admin" model="res.groups">
+            <field name="name">HSEQ Administrator</field>
+            <field name="category_id" ref="module_hseq_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_hseq_manager'))]"/>
+            <field name="comment">Full access including delete on all HSEQ models.</field>
+        </record>
+
+    </data>
+</odoo>

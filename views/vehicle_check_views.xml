@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_vehicle_check_view_form" model="ir.ui.view">
+        <field name="name">hseq.vehicle.check.form</field>
+        <field name="model">hseq.vehicle.check</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Before-Use Check">
+                <header>
+                    <button name="action_pass" string="Pass" type="object" class="btn-success" invisible="state != 'draft'" groups="hseq_management.group_hseq_officer"/>
+                    <button name="action_fail" string="Fail" type="object" class="btn-danger" invisible="state != 'draft'" groups="hseq_management.group_hseq_officer"/>
+                    <button name="action_close" string="Close" type="object" invisible="state not in ('pass','fail')"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state not in ('pass','fail','closed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pass,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="vehicle_reg"/>
+                            <field name="vehicle_type"/>
+                            <field name="date"/>
+                            <field name="mileage"/>
+                        </group>
+                        <group>
+                            <field name="driver_id"/>
+                            <field name="responsible_id"/>
+                            <field name="overall_result"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Check Items">
+                            <field name="check_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="category"/>
+                                    <field name="item"/>
+                                    <field name="result"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_vehicle_check_view_list" model="ir.ui.view">
+        <field name="name">hseq.vehicle.check.list</field>
+        <field name="model">hseq.vehicle.check</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Before-Use Checks">
+                <field name="name"/>
+                <field name="vehicle_reg"/>
+                <field name="vehicle_type"/>
+                <field name="date"/>
+                <field name="driver_id"/>
+                <field name="overall_result"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'pass'"
+                       decoration-danger="state == 'fail'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_vehicle_check_action" model="ir.actions.act_window">
+        <field name="name">Vehicle Before-Use Checks</field>
+        <field name="res_model">hseq.vehicle.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first vehicle check</p>
+        </field>
+    </record>
+</odoo>

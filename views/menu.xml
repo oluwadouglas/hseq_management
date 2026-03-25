@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level menu -->
+    <menuitem id="menu_hseq_root" name="&#128737;&#65039; Health &amp; Safety"
+              sequence="99" web_icon="hseq_management,static/description/icon.png"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_hseq_dashboard" name="Dashboard"
+              parent="menu_hseq_root"
+              action="hseq_dashboard_action"
+              sequence="1"/>
+
+    <!-- Operations -->
+    <menuitem id="menu_hseq_operations" name="Operations"
+              parent="menu_hseq_root" sequence="10"/>
+    <menuitem id="menu_hseq_ptw" name="Permits to Work"
+              parent="menu_hseq_operations" action="hseq_ptw_action" sequence="10"/>
+    <menuitem id="menu_hseq_vehicle_check" name="Vehicle Before-Use Checks"
+              parent="menu_hseq_operations" action="hseq_vehicle_check_action" sequence="20"/>
+    <menuitem id="menu_custom_vehicle_requisition" name="Vehicle Requisitions"
+              parent="menu_hseq_operations" action="custom_vehicle_requisition_action" sequence="30"/>
+
+    <!-- Emergency Management -->
+    <menuitem id="menu_hseq_emergency" name="Emergency Management"
+              parent="menu_hseq_root" sequence="20"/>
+    <menuitem id="menu_custom_emergency_contact" name="Emergency Contacts"
+              parent="menu_hseq_emergency" action="custom_emergency_contact_action" sequence="10"/>
+    <menuitem id="menu_custom_emergency_plan" name="Emergency Plan"
+              parent="menu_hseq_emergency" action="custom_emergency_plan_action" sequence="20"/>
+    <menuitem id="menu_custom_fabi" name="First Aid Box Inspections"
+              parent="menu_hseq_emergency" action="custom_fabi_action" sequence="30"/>
+    <menuitem id="menu_custom_facr" name="First Aid Cases"
+              parent="menu_hseq_emergency" action="custom_facr_action" sequence="40"/>
+    <menuitem id="menu_hseq_drill" name="Emergency Drills"
+              parent="menu_hseq_emergency" action="hseq_drill_action" sequence="50"/>
+
+    <!-- Training & Induction -->
+    <menuitem id="menu_hseq_training_root" name="Training &amp; Induction"
+              parent="menu_hseq_root" sequence="30"/>
+    <menuitem id="menu_hseq_training" name="Training Attendance"
+              parent="menu_hseq_training_root" action="hseq_training_action" sequence="10"/>
+
+    <!-- PPE Management -->
+    <menuitem id="menu_hseq_ppe_root" name="PPE Management"
+              parent="menu_hseq_root" sequence="40"/>
+    <menuitem id="menu_hseq_ppe" name="PPE Issuance &amp; Receipts"
+              parent="menu_hseq_ppe_root" action="hseq_ppe_action" sequence="10"/>
+
+    <!-- Inspections & Audits -->
+    <menuitem id="menu_hseq_inspections_root" name="Inspections &amp; Audits"
+              parent="menu_hseq_root" sequence="50"/>
+    <menuitem id="menu_hseq_inspection" name="HSE Site Inspections"
+              parent="menu_hseq_inspections_root" action="hseq_inspection_action" sequence="10"/>
+    <menuitem id="menu_custom_ims" name="IMS Self-Assessments"
+              parent="menu_hseq_inspections_root" action="custom_ims_assessment_action" sequence="20"/>
+    <menuitem id="menu_custom_audit" name="Internal Audit Plans"
+              parent="menu_hseq_inspections_root" action="custom_internal_audit_action" sequence="30"/>
+
+    <!-- Quality & Compliance -->
+    <menuitem id="menu_hseq_quality_root" name="Quality &amp; Compliance"
+              parent="menu_hseq_root" sequence="60"/>
+    <menuitem id="menu_hseq_moc" name="Management of Change"
+              parent="menu_hseq_quality_root" action="hseq_moc_action" sequence="10"/>
+    <menuitem id="menu_hseq_nc" name="Non-Conformance (CAR)"
+              parent="menu_hseq_quality_root" action="hseq_nc_action" sequence="20"/>
+    <menuitem id="menu_custom_cleaning_rota" name="Cleaning Rota"
+              parent="menu_hseq_quality_root" action="custom_cleaning_rota_action" sequence="30"/>
+
+    <!-- Document Control -->
+    <menuitem id="menu_hseq_docs_root" name="Document Control"
+              parent="menu_hseq_root" sequence="70"/>
+    <menuitem id="menu_custom_dtr" name="Document Transfer"
+              parent="menu_hseq_docs_root" action="custom_dtr_action" sequence="10"/>
+</odoo>

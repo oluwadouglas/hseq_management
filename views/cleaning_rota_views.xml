@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_cleaning_rota_view_form" model="ir.ui.view">
+        <field name="name">hseq.cleaning.rota.form</field>
+        <field name="model">hseq.cleaning.rota</field>
+        <field name="arch" type="xml">
+            <form string="Cleaning Rota">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_complete" string="Complete" type="object" invisible="state != 'active'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('completed','cancelled')"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="period_type"/>
+                            <field name="date"/>
+                            <field name="date_end"/>
+                            <field name="site"/>
+                        </group>
+                        <group>
+                            <field name="supervisor_id"/>
+                            <field name="responsible_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cleaning Tasks">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="area"/>
+                                    <field name="task"/>
+                                    <field name="frequency"/>
+                                    <field name="assigned_to_id"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="done"/>
+                                    <field name="completed_by_id"/>
+                                    <field name="completed_date"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_cleaning_rota_view_list" model="ir.ui.view">
+        <field name="name">hseq.cleaning.rota.list</field>
+        <field name="model">hseq.cleaning.rota</field>
+        <field name="arch" type="xml">
+            <list string="Cleaning Rotas">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="period_type"/>
+                <field name="date"/>
+                <field name="date_end"/>
+                <field name="site"/>
+                <field name="supervisor_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'active'"
+                       decoration-success="state == 'completed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_cleaning_rota_action" model="ir.actions.act_window">
+        <field name="name">Cleaning Rota</field>
+        <field name="res_model">hseq.cleaning.rota</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first cleaning rota</p>
+        </field>
+    </record>
+</odoo>

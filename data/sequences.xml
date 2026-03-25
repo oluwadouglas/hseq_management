@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_hseq_ptw" model="ir.sequence">
+            <field name="name">Permit to Work</field>
+            <field name="code">hseq.ptw</field>
+            <field name="prefix">PTW/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_moc" model="ir.sequence">
+            <field name="name">Management of Change</field>
+            <field name="code">hseq.moc</field>
+            <field name="prefix">MOC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_training" model="ir.sequence">
+            <field name="name">Training Attendance</field>
+            <field name="code">hseq.training</field>
+            <field name="prefix">TRN/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_vehicle_check" model="ir.sequence">
+            <field name="name">Vehicle Before-Use Check</field>
+            <field name="code">hseq.vehicle.check</field>
+            <field name="prefix">VIC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_drill" model="ir.sequence">
+            <field name="name">Emergency Drill</field>
+            <field name="code">hseq.drill</field>
+            <field name="prefix">DRILL/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_nc" model="ir.sequence">
+            <field name="name">Non-Conformance Report</field>
+            <field name="code">hseq.nc</field>
+            <field name="prefix">NC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_inspection" model="ir.sequence">
+            <field name="name">HSE Site Inspection</field>
+            <field name="code">hseq.inspection</field>
+            <field name="prefix">INSP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_ims" model="ir.sequence">
+            <field name="name">IMS Self-Assessment</field>
+            <field name="code">hseq.ims</field>
+            <field name="prefix">IMS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_audit" model="ir.sequence">
+            <field name="name">Internal Audit</field>
+            <field name="code">hseq.audit</field>
+            <field name="prefix">AUD/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_ppe" model="ir.sequence">
+            <field name="name">PPE Issuance</field>
+            <field name="code">hseq.ppe</field>
+            <field name="prefix">PPE/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_fabi" model="ir.sequence">
+            <field name="name">First Aid Box Inspection</field>
+            <field name="code">hseq.fabi</field>
+            <field name="prefix">FABI/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_facr" model="ir.sequence">
+            <field name="name">First Aid Case Record</field>
+            <field name="code">hseq.facr</field>
+            <field name="prefix">FACR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_dtr" model="ir.sequence">
+            <field name="name">Document Transfer Request</field>
+            <field name="code">hseq.dtr</field>
+            <field name="prefix">DTR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_emergency_contact" model="ir.sequence">
+            <field name="name">Emergency Contact</field>
+            <field name="code">hseq.emergency.contact</field>
+            <field name="prefix">EMGC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_emergency_plan" model="ir.sequence">
+            <field name="name">Emergency Plan</field>
+            <field name="code">hseq.emergency.plan</field>
+            <field name="prefix">EMGP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_hseq_cleaning_rota" model="ir.sequence">
+            <field name="name">Cleaning Rota</field>
+            <field name="code">hseq.cleaning.rota</field>
+            <field name="prefix">CLN/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- New custom.* model sequences -->
+        <record id="seq_custom_vehicle_requisition" model="ir.sequence">
+            <field name="name">Vehicle Requisition Form</field>
+            <field name="code">custom.vehicle.requisition</field>
+            <field name="prefix">VRF/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_custom_fabi" model="ir.sequence">
+            <field name="name">First Aid Box Inspection (Custom)</field>
+            <field name="code">custom.firstaid.box.inspection</field>
+            <field name="prefix">FABI/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_custom_facr" model="ir.sequence">
+            <field name="name">First Aid Case Register (Custom)</field>
+            <field name="code">custom.firstaid.case.register</field>
+            <field name="prefix">FACR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_custom_ims" model="ir.sequence">
+            <field name="name">IMS Self Assessment (Custom)</field>
+            <field name="code">custom.ims.assessment</field>
+            <field name="prefix">IMS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_custom_audit" model="ir.sequence">
+            <field name="name">Internal Audit Plan (Custom)</field>
+            <field name="code">custom.internal.audit</field>
+            <field name="prefix">AUD/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_custom_dtr" model="ir.sequence">
+            <field name="name">Document Transfer Request (Custom)</field>
+            <field name="code">custom.document.transfer</field>
+            <field name="prefix">DTR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

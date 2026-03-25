@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- INTERNAL AUDIT PLAN -->
+    <record id="custom_internal_audit_view_form" model="ir.ui.view">
+        <field name="name">custom.internal.audit.form</field>
+        <field name="model">custom.internal.audit</field>
+        <field name="arch" type="xml">
+            <form string="Internal Audit Plan">
+                <header>
+                    <button name="action_plan" string="Plan" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Start Audit" type="object" invisible="state != 'planned'"/>
+                    <button name="action_complete" string="Complete" type="object" class="btn-success" invisible="state != 'in_progress'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state not in ('planned','in_progress')"/>
+                    <button name="action_print_report" string="🖨 Print" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Organization">
+                            <field name="organization"/>
+                            <field name="address"/>
+                            <field name="lead_auditor_id"/>
+                            <field name="auditor_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="opening_meeting"/>
+                            <field name="closing_meeting"/>
+                            <field name="prepared_by"/>
+                            <field name="designation"/>
+                        </group>
+                    </group>
+                    <group string="Scope"><field name="scope" nolabel="1"/></group>
+                    <group string="Audit Criteria"><field name="audit_criteria" nolabel="1"/></group>
+                    <notebook>
+                        <page string="Audit Schedule">
+                            <field name="audit_day_ids">
+                                <list editable="bottom">
+                                    <field name="day_number"/>
+                                    <field name="audit_date"/>
+                                    <field name="process"/>
+                                    <field name="audit_time"/>
+                                    <field name="auditor_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_internal_audit_view_list" model="ir.ui.view">
+        <field name="name">custom.internal.audit.list</field>
+        <field name="model">custom.internal.audit</field>
+        <field name="arch" type="xml">
+            <list string="Internal Audit Plans">
+                <field name="name"/>
+                <field name="organization"/>
+                <field name="lead_auditor_id"/>
+                <field name="opening_meeting"/>
+                <field name="closing_meeting"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'completed'"
+                       decoration-warning="state in ('planned','in_progress')"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_internal_audit_view_search" model="ir.ui.view">
+        <field name="name">custom.internal.audit.search</field>
+        <field name="model">custom.internal.audit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="lead_auditor_id"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="planned" string="Planned" domain="[('state','=','planned')]"/>
+                <filter name="in_progress" string="In Progress" domain="[('state','=','in_progress')]"/>
+                <filter name="completed" string="Completed" domain="[('state','=','completed')]"/>
+                <separator/>
+                <filter name="this_year" string="This Year" domain="[('opening_meeting','&gt;=',datetime.datetime(context_today().year,1,1).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="my_records" string="My Records" domain="[('create_uid','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_internal_audit_action" model="ir.actions.act_window">
+        <field name="name">Internal Audit Plans</field>
+        <field name="res_model">custom.internal.audit</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_internal_audit_view_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first internal audit plan</p></field>
+    </record>
+
+    <!-- CLEANING ROTA -->
+    <record id="custom_cleaning_rota_view_form" model="ir.ui.view">
+        <field name="name">custom.cleaning.rota.form</field>
+        <field name="model">custom.cleaning.rota</field>
+        <field name="arch" type="xml">
+            <form string="Cleaning Rota and Inspection">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_complete" string="Complete" type="object" class="btn-success" invisible="state != 'active'"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state not in ('active',)"/>
+                    <button name="action_print_report" string="🖨 Print" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                        </group>
+                        <group>
+                            <field name="responsible_role"/>
+                        </group>
+                    </group>
+                    <field name="week_line_ids">
+                        <list editable="bottom">
+                            <field name="month"/>
+                            <field name="week_number"/>
+                            <field name="mon_done" widget="boolean_toggle"/>
+                            <field name="tue_done" widget="boolean_toggle"/>
+                            <field name="wed_done" widget="boolean_toggle"/>
+                            <field name="thu_done" widget="boolean_toggle"/>
+                            <field name="fri_done" widget="boolean_toggle"/>
+                            <field name="sat_done" widget="boolean_toggle"/>
+                            <field name="janitor_signed"/>
+                            <field name="supervisor_signed"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_cleaning_rota_view_list" model="ir.ui.view">
+        <field name="name">custom.cleaning.rota.list</field>
+        <field name="model">custom.cleaning.rota</field>
+        <field name="arch" type="xml">
+            <list string="Cleaning Rotas">
+                <field name="name"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="responsible_role"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'completed'"
+                       decoration-warning="state == 'active'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_cleaning_rota_view_search" model="ir.ui.view">
+        <field name="name">custom.cleaning.rota.search</field>
+        <field name="model">custom.cleaning.rota</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="active" string="Active" domain="[('state','=','active')]"/>
+                <filter name="completed" string="Completed" domain="[('state','=','completed')]"/>
+                <separator/>
+                <filter name="my_records" string="My Records" domain="[('create_uid','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_cleaning_rota_action" model="ir.actions.act_window">
+        <field name="name">Cleaning Rota</field>
+        <field name="res_model">custom.cleaning.rota</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_cleaning_rota_view_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first cleaning rota</p></field>
+    </record>
+
+    <!-- DOCUMENT TRANSFER REQUEST -->
+    <record id="custom_dtr_view_form" model="ir.ui.view">
+        <field name="name">custom.document.transfer.form</field>
+        <field name="model">custom.document.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Document Transfer Request">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" string="Close (All Returned)" type="object" class="btn-success" invisible="state != 'active'" groups="hseq_management.group_hseq_officer"/>
+                    <button name="action_reset_draft" string="Reset" type="object" invisible="state not in ('active',)"/>
+                    <button name="action_print_report" string="🖨 Print" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-files-o">
+                            <div class="o_stat_info">
+                                <field name="total_documents" class="o_stat_value"/>
+                                <span class="o_stat_text">Total Docs</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-check-circle">
+                            <div class="o_stat_info">
+                                <field name="returned_count" class="o_stat_value"/>
+                                <span class="o_stat_text">Returned</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-clock-o">
+                            <div class="o_stat_info">
+                                <field name="pending_returns" class="o_stat_value"/>
+                                <span class="o_stat_text">Pending</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <field name="holder_department"/>
+                    </group>
+                    <field name="transfer_line_ids">
+                        <list editable="bottom">
+                            <field name="transfer_date"/>
+                            <field name="document_name"/>
+                            <field name="staff_id"/>
+                            <field name="staff_signature"/>
+                            <field name="return_date"/>
+                            <field name="return_signature"/>
+                            <field name="is_returned" readonly="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_dtr_view_list" model="ir.ui.view">
+        <field name="name">custom.document.transfer.list</field>
+        <field name="model">custom.document.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Document Transfer Requests">
+                <field name="name"/>
+                <field name="holder_department"/>
+                <field name="total_documents"/>
+                <field name="returned_count"/>
+                <field name="pending_returns"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'closed'"
+                       decoration-warning="state == 'active'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_dtr_view_search" model="ir.ui.view">
+        <field name="name">custom.document.transfer.search</field>
+        <field name="model">custom.document.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="active" string="Active" domain="[('state','=','active')]"/>
+                <filter name="closed" string="Closed" domain="[('state','=','closed')]"/>
+                <filter name="pending" string="Has Pending Returns" domain="[('pending_returns','&gt;',0)]"/>
+                <separator/>
+                <filter name="my_records" string="My Records" domain="[('create_uid','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_dtr_action" model="ir.actions.act_window">
+        <field name="name">Document Transfer Requests</field>
+        <field name="res_model">custom.document.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_dtr_view_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first document transfer record</p></field>
+    </record>
+</odoo>

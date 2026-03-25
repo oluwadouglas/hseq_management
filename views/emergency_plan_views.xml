@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Alias to avoid breaking manifest which lists both files separately -->
+    <!-- Emergency Plan views are in emergency_contact_views.xml -->
+    <!-- This file is intentionally a stub for emergency_plan_views.xml -->
+    <!-- All actual records are defined in emergency_contact_views.xml -->
+</odoo>

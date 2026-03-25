@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- EMERGENCY EVACUATION PLAN -->
+    <record id="custom_emergency_plan_view_form" model="ir.ui.view">
+        <field name="name">custom.emergency.plan.form</field>
+        <field name="model">custom.emergency.plan</field>
+        <field name="arch" type="xml">
+            <form string="Emergency Evacuation Plan">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="btn-success" invisible="state != 'draft'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_archive_plan" string="Archive" type="object" invisible="state != 'active'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state not in ('archived',)"/>
+                    <button name="action_print_report" string="🖨 Print" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,archived"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check-circle" invisible="not is_current">
+                            <div class="o_stat_info"><span class="o_stat_text" style="color:green;">CURRENT PLAN</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Plan Details">
+                            <field name="effective_date"/>
+                            <field name="reviewed_by"/>
+                            <field name="assembly_point"/>
+                            <field name="fire_call_point_loc"/>
+                        </group>
+                        <group string="Emergency Contacts">
+                            <field name="md_contact"/>
+                            <field name="ambulance_contact"/>
+                            <field name="fire_service_contact"/>
+                        </group>
+                    </group>
+                    <group string="Emergency Wardens">
+                        <field name="fire_warden_id"/>
+                        <field name="deputy_warden_id"/>
+                        <field name="hse_manager_id"/>
+                    </group>
+                    <group string="Evacuation Steps (a–j)">
+                        <field name="evacuation_steps" nolabel="1" placeholder="a) ...\nb) ...\nc) ..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_emergency_plan_view_list" model="ir.ui.view">
+        <field name="name">custom.emergency.plan.list</field>
+        <field name="model">custom.emergency.plan</field>
+        <field name="arch" type="xml">
+            <list string="Emergency Plans">
+                <field name="name"/>
+                <field name="effective_date"/>
+                <field name="reviewed_by"/>
+                <field name="is_current"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-danger="state == 'archived'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_emergency_plan_view_search" model="ir.ui.view">
+        <field name="name">custom.emergency.plan.search</field>
+        <field name="model">custom.emergency.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="active_plans" string="Active" domain="[('state','=','active')]"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="archived" string="Archived" domain="[('state','=','archived')]"/>
+                <filter name="current" string="Is Current" domain="[('is_current','=',True)]"/>
+                <filter name="my_records" string="My Records" domain="[('create_uid','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_emergency_plan_action" model="ir.actions.act_window">
+        <field name="name">Emergency Evacuation Plans</field>
+        <field name="res_model">custom.emergency.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_emergency_plan_view_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your emergency evacuation plan</p></field>
+    </record>
+
+    <!-- EMERGENCY CONTACTS -->
+    <record id="custom_emergency_contact_view_form" model="ir.ui.view">
+        <field name="name">custom.emergency.contact.form</field>
+        <field name="model">custom.emergency.contact</field>
+        <field name="arch" type="xml">
+            <form string="Emergency Contact">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="contact_type"/>
+                            <field name="role"/>
+                            <field name="contact_number"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                    <div class="text-end">
+                        <button name="action_print_report" string="🖨 Print All Contacts" type="object" class="btn btn-secondary"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_emergency_contact_view_list" model="ir.ui.view">
+        <field name="name">custom.emergency.contact.list</field>
+        <field name="model">custom.emergency.contact</field>
+        <field name="arch" type="xml">
+            <list string="Emergency Contacts">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="contact_type" widget="badge"
+                       decoration-warning="contact_type == 'internal'"
+                       decoration-success="contact_type == 'external'"/>
+                <field name="role"/>
+                <field name="contact_number"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="custom_emergency_contact_view_search" model="ir.ui.view">
+        <field name="name">custom.emergency.contact.search</field>
+        <field name="model">custom.emergency.contact</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="role"/>
+                <separator/>
+                <filter name="external" string="External" domain="[('contact_type','=','external')]"/>
+                <filter name="internal" string="Internal" domain="[('contact_type','=','internal')]"/>
+                <filter name="active_only" string="Active" domain="[('is_active','=',True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_type" string="Type" context="{'group_by':'contact_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="custom_emergency_contact_action" model="ir.actions.act_window">
+        <field name="name">Emergency Contact Numbers</field>
+        <field name="res_model">custom.emergency.contact</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="custom_emergency_contact_view_search"/>
+        <field name="context">{'search_default_active_only': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first emergency contact</p></field>
+    </record>
+</odoo>

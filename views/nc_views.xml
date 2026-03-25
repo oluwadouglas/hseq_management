@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hseq_nc_view_form" model="ir.ui.view">
+        <field name="name">hseq.nc.form</field>
+        <field name="model">hseq.nc</field>
+        <field name="arch" type="xml">
+            <form string="Non-Conformance Report">
+                <header>
+                    <button name="action_open" string="Open" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_in_progress" string="In Progress" type="object" invisible="state != 'open'"/>
+                    <button name="action_verify" string="Send for Verification" type="object" invisible="state != 'in_progress'"/>
+                    <button name="action_close" string="Close" type="object" class="btn-success" invisible="state != 'verification'" groups="hseq_management.group_hseq_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('closed','cancelled')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,in_progress,verification,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-exclamation-circle" invisible="not is_overdue">
+                            <div class="o_stat_info"><span class="o_stat_text" style="color:red;">OVERDUE</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field name="nc_type"/>
+                            <field name="source"/>
+                            <field name="date"/>
+                            <field name="date_deadline"/>
+                            <field name="date_closed" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="raised_by_id"/>
+                            <field name="responsible_id"/>
+                            <field name="approved_id" readonly="1"/>
+                            <field name="department_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <group string="Description of NC"><field name="description" nolabel="1"/></group>
+                            <group string="Immediate Action"><field name="immediate_action" nolabel="1"/></group>
+                            <group string="Root Cause Analysis"><field name="root_cause" nolabel="1"/></group>
+                        </page>
+                        <page string="Corrective Actions">
+                            <field name="action_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="action_type"/>
+                                    <field name="action"/>
+                                    <field name="responsible_id"/>
+                                    <field name="date_deadline"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hseq_nc_view_list" model="ir.ui.view">
+        <field name="name">hseq.nc.list</field>
+        <field name="model">hseq.nc</field>
+        <field name="arch" type="xml">
+            <list string="Non-Conformance Reports" decoration-danger="is_overdue">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="nc_type"/>
+                <field name="date"/>
+                <field name="date_deadline"/>
+                <field name="responsible_id"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('open','in_progress','verification')"
+                       decoration-success="state == 'closed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hseq_nc_action" model="ir.actions.act_window">
+        <field name="name">Non-Conformance (CAR)</field>
+        <field name="res_model">hseq.nc</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first NC/CAR report</p>
+        </field>
+    </record>
+</odoo>
